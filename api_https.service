@@ -1,0 +1,15 @@
+[Unit]
+Description=Gunicorn HTTPS para la API unificada
+After=network.target
+
+[Service]
+User=user01
+Group=user01
+WorkingDirectory=/home/user01/mnt/api_http
+Environment="PATH=/usr/local/bin:/usr/local/sbin:/usr/sbin:/usr/bin:/sbin:/bin"
+EnvironmentFile=/home/user01/mnt/api_http/api_unificada.env
+ExecStart=/home/user01/.local/bin/gunicorn -b 0.0.0.0:10201 -w 1 --threads 1 --certfile ${API_CERT} --keyfile ${API_KEY} --chdir /home/user01/mnt/api_http api_unificada:app
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target
